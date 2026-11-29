@@ -33,7 +33,7 @@ metadata = {
       "18.7" = {
         pg_major      = "18"
         pg_version    = "18.7"
-        pg_server_dev = "18.7-1.pgdg13+2"
+        pg_server_dev = "18.7-1.pgdg13+5"
         package       = "0.13.0"
         sql           = "0.13.0"
       }
@@ -49,7 +49,7 @@ metadata = {
       "18.7" = {
         pg_major      = "18"
         pg_version    = "18.7"
-        pg_server_dev = "18.7-1.pgdg12+2"
+        pg_server_dev = "18.7-1.pgdg12+5"
         package       = "0.13.0"
         sql           = "0.13.0"
       }
