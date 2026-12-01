@@ -57,7 +57,8 @@ RUN cd /src && \
     if ldd "${so}" | grep -E 'not found|libduckdb|libssl|libcrypto|libcurl|liblz4'; then \
       echo "pg_duckdb.so has unexpected dynamic dependencies" >&2; exit 1; \
     fi && \
-    test -f "/out/usr/share/postgresql/${PG_MAJOR}/extension/pg_duckdb--${EXT_VERSION}.sql"
+    grep -qx "default_version = '${EXT_VERSION}'" "/out/usr/share/postgresql/${PG_MAJOR}/extension/pg_duckdb.control" && \
+    ls "/out/usr/share/postgresql/${PG_MAJOR}/extension/pg_duckdb--"*"${EXT_VERSION}.sql"
 
 # Licenses of pg_duckdb, DuckDB and the libraries vcpkg built and linked in.
 RUN mkdir -p /licenses/pg_duckdb /licenses/duckdb && \
