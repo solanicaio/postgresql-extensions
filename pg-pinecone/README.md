@@ -19,21 +19,19 @@ building from source covers both distributions. On `amd64` the image is built
 for `x86-64-v3` (AVX2), as upstream recommends, so nodes need a CPU from about
 2015 or later (Haswell / Zen).
 
-pg_pinecone needs [pgvector](../pgvector/README.md). The standard CloudNativePG
-operand images already contain it; the `minimal` and `system` images do not.
+pg_pinecone needs [pgvector](https://github.com/pgvector/pgvector). Use the
+`standard` CloudNativePG operand images, which ship it; the `minimal` images
+do not.
 
 ## Usage
 
 ```yaml
 spec:
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
   postgresql:
     shared_preload_libraries:
       - pg_pinecone
     extensions:
-      - name: pgvector
-        image:
-          reference: ghcr.io/solanicaio/pgvector:0.8.7-18-trixie
       - name: pg-pinecone
         image:
           reference: ghcr.io/solanicaio/pg-pinecone:0.13.0-18.7-trixie

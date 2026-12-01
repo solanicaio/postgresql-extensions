@@ -15,8 +15,9 @@ metadata = {
   bin_path                 = []
   env                      = {}
   auto_update_os_libs      = false
-  # pg_pinecone indexes pgvector columns.
-  required_extensions      = ["pgvector"]
+  # pg_pinecone indexes pgvector columns: it relies on the pgvector that
+  # the standard CloudNativePG operand images ship.
+  required_extensions      = []
   create_extension         = true
 
   # Built from source against each PostgreSQL minor's headers: minor releases

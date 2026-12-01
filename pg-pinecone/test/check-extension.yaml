@@ -34,10 +34,11 @@ spec:
            SU_URI=$(echo $SU_URI | sed "s|/\*$|/app|")
            test "$(psql "$DB_URI" -tAqc "SELECT rolsuper FROM pg_roles WHERE rolname = current_user")" = "f"
            test "$(psql "$DB_URI" -tAqc "SELECT EXISTS (SELECT FROM pg_catalog.pg_extension WHERE extname = 'pg_pinecone' AND extversion = '${EXT_VERSION}')")" = "t"
-           # CNPG may create pg_pinecone before vector, so (re)install the
-           # opclasses, then grant what a table owner needs for a native index
+           # pg_pinecone was created before vector, so install the opclasses,
+           # then grant what a table owner needs for a native index
            # (pg_pinecone reference, "Grant bundles per verb").
            psql "$SU_URI" -q -v ON_ERROR_STOP=1 <<'SQL'
+           CREATE EXTENSION IF NOT EXISTS vector;
            SELECT pinecone._install_opclasses();
            GRANT USAGE ON SCHEMA pinecone TO app;
            GRANT SELECT, INSERT, UPDATE ON pinecone._am_engine TO app;

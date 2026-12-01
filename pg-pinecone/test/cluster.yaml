@@ -3,7 +3,8 @@ kind: Cluster
 metadata:
   name: ($values.name)
 spec:
-  imageName: ($values.pg_image)
+  # pg_pinecone needs pgvector, which the standard images ship.
+  imageName: (replace_all($values.pg_image, '-minimal-', '-standard-'))
   instances: 1
 
   # The check grants the application owner what a native index needs.

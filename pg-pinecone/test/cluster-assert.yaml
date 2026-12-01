@@ -5,4 +5,4 @@ metadata:
 status:
   readyInstances: 1
   phase: Cluster in healthy state
-  image: ($values.pg_image)
+  image: (replace_all($values.pg_image, '-minimal-', '-standard-'))
