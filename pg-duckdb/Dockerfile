@@ -62,12 +62,15 @@ RUN cd /src && \
     grep -qx "default_version = '${EXT_VERSION}'" "/out/usr/share/postgresql/${PG_MAJOR}/extension/pg_duckdb.control" && \
     ls "/out/usr/share/postgresql/${PG_MAJOR}/extension/pg_duckdb--"*"${EXT_VERSION}.sql"
 
-# Licenses of pg_duckdb, DuckDB and the libraries vcpkg built and linked in.
+# Licenses of pg_duckdb, DuckDB and the libraries vcpkg built and linked in
+# (openssl, curl, zlib), not of vcpkg's build-time helper ports.
 RUN mkdir -p /licenses/pg_duckdb /licenses/duckdb && \
     cp /src/LICENSE /src/NOTICE /licenses/pg_duckdb/ && \
     cp /src/third_party/duckdb/LICENSE /licenses/duckdb/ && \
     for copyright in /src/third_party/duckdb/build/release/vcpkg_installed/*/share/*/copyright; do \
-      dir="/licenses/$(basename "$(dirname "${copyright}")")" && \
+      port="$(basename "$(dirname "${copyright}")")" && \
+      case "${port}" in vcpkg-*) continue ;; esac && \
+      dir="/licenses/${port}" && \
       mkdir -p "${dir}" && cp "${copyright}" "${dir}/"; \
     done
 

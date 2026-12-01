@@ -6,7 +6,7 @@ metadata = {
   image_name               = "pg-duckdb"
   # pg_duckdb and DuckDB are MIT; openssl (Apache-2.0), curl and lz4 are
   # linked in.
-  licenses                 = ["MIT", "Apache-2.0", "curl", "BSD-2-Clause"]
+  licenses                 = ["MIT", "Apache-2.0", "curl", "Zlib", "BSD-2-Clause"]
   # pg_duckdb hooks into the planner and executor.
   shared_preload_libraries = ["pg_duckdb"]
   postgresql_parameters    = {
