@@ -5,17 +5,19 @@ ARG BASE=ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
 FROM $BASE AS builder
 
 ARG PG_MAJOR
-ARG PG_SERVER_DEV
 ARG EXT_VERSION
 
 USER 0
 
+# Match the headers to the exact PostgreSQL package of the base image: PGDG
+# republishes minors with new revisions, and the dev package depends on the
+# client of the same revision.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       build-essential \
       cmake \
       libssl-dev \
-      "postgresql-server-dev-${PG_MAJOR}=${PG_SERVER_DEV}"
+      "postgresql-server-dev-${PG_MAJOR}=$(dpkg-query -W -f='${Version}' "postgresql-client-${PG_MAJOR}")"
 
 ADD --checksum=sha256:c49c9615b2b6623f1c3ad2813b850d4c577d6c65c43bb8eee4b255e1e1af4a9f \
     https://github.com/timescale/timescaledb/archive/refs/tags/${EXT_VERSION}.tar.gz /tmp/timescaledb.tar.gz
