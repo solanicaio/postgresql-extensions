@@ -5,7 +5,6 @@ ARG BASE=ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
 FROM $BASE AS builder
 
 ARG PG_MAJOR
-ARG PG_SERVER_DEV
 ARG EXT_VERSION
 ARG TARGETARCH
 ARG RUST_VERSION=1.100.1
@@ -15,7 +14,10 @@ USER 0
 
 # pg_pinecone is a Rust (pgrx) extension without Debian packages, and the
 # upstream release tarballs need a newer glibc than bookworm ships: build it
-# against the headers of the PostgreSQL minor this image targets.
+# against the headers of the PostgreSQL minor this image targets. The dev
+# package is pinned to the base image's own PostgreSQL package: PGDG
+# republishes minors with new revisions, and the dev package depends on the
+# client of the same revision.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       build-essential \
@@ -24,7 +26,7 @@ RUN apt-get update && \
       curl \
       libclang-dev \
       pkg-config \
-      "postgresql-server-dev-${PG_MAJOR}=${PG_SERVER_DEV}"
+      "postgresql-server-dev-${PG_MAJOR}=$(dpkg-query -W -f='${Version}' "postgresql-client-${PG_MAJOR}")"
 
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:${PATH}
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
