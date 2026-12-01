@@ -25,6 +25,7 @@ RUN apt-get update && \
       git \
       libicu-dev \
       ninja-build \
+      patchelf \
       perl \
       pkg-config \
       tar \
@@ -38,6 +39,7 @@ RUN git clone --quiet --depth 1 --branch "v${EXT_VERSION}" \
     test "$(git -C /src rev-parse HEAD)" = "${EXT_COMMIT}"
 
 # Use the system cmake and ninja: vcpkg has no prebuilt tools for arm64.
+# patchelf is installed too, or vcpkg downloads it from GitHub releases.
 ENV VCPKG_FORCE_SYSTEM_BINARIES=1
 RUN git clone --quiet https://github.com/microsoft/vcpkg.git /opt/vcpkg && \
     git -C /opt/vcpkg checkout --quiet "${VCPKG_COMMIT}" && \
