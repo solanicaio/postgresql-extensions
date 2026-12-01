@@ -24,6 +24,7 @@ RUN apt-get update && \
       curl \
       git \
       ninja-build \
+      libicu-dev \
       perl \
       pkg-config \
       tar \
