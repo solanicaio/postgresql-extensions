@@ -23,8 +23,8 @@ RUN apt-get update && \
       cmake \
       curl \
       git \
-      ninja-build \
       libicu-dev \
+      ninja-build \
       perl \
       pkg-config \
       tar \
@@ -47,13 +47,11 @@ RUN git clone --quiet https://github.com/microsoft/vcpkg.git /opt/vcpkg && \
 # openssl, curl and lz4 it needs into pg_duckdb.so: the operand images ship
 # no libcurl, and nothing has to be downloaded at runtime to read from
 # HTTP(S) or S3. with_llvm=no skips the JIT bitcode, which would need clang.
+# DESTDIR is only passed to install: vcpkg's CMake installs would honor it.
 RUN cd /src && \
-    make -j"$(nproc)" install \
-      DUCKDB_BUILD=ReleaseStatic \
-      with_llvm=no \
-      PG_CONFIG="/usr/lib/postgresql/${PG_MAJOR}/bin/pg_config" \
-      VCPKG_TOOLCHAIN_PATH=/opt/vcpkg/scripts/buildsystems/vcpkg.cmake \
-      DESTDIR=/out && \
+    args="DUCKDB_BUILD=ReleaseStatic with_llvm=no PG_CONFIG=/usr/lib/postgresql/${PG_MAJOR}/bin/pg_config VCPKG_TOOLCHAIN_PATH=/opt/vcpkg/scripts/buildsystems/vcpkg.cmake" && \
+    make -j"$(nproc)" ${args} && \
+    make install ${args} DESTDIR=/out && \
     so="/out/usr/lib/postgresql/${PG_MAJOR}/lib/pg_duckdb.so" && \
     ldd "${so}" && \
     if ldd "${so}" | grep -E 'not found|libduckdb|libssl|libcrypto|libcurl|liblz4'; then \
