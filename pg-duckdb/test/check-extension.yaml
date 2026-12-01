@@ -43,6 +43,7 @@ spec:
            test "$(q "SET duckdb.force_execution = true" "SELECT length(v) FROM toast_lz4")" = "300000"
            # A DuckDB (columnar) temporary table
            test "$(q "CREATE TEMP TABLE d (id int, v text) USING duckdb" "INSERT INTO d SELECT id, v FROM t WHERE id <= 10" "SELECT count(*) FROM d")" = "10"
-           # Query DuckDB directly; httpfs is linked in, not downloaded
-           test "$(q "SELECT * FROM duckdb.query('SELECT install_mode FROM duckdb_extensions() WHERE extension_name = ''httpfs''')")" = "STATICALLY_LINKED"
+           # Query DuckDB directly. httpfs registers the s3 secret type; it is
+           # linked in: a non-superuser has no local file system to install it.
+           test "$(q "SELECT * FROM duckdb.query('SELECT count(*) FROM duckdb_secret_types() WHERE type = ''s3''')")" = "1"
            echo "pg_duckdb runs queries in DuckDB as a non-superuser!"
