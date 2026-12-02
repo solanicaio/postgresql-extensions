@@ -32,3 +32,24 @@ spec:
 ```
 
 Create the extension in a `Database` resource with SQL version `2.32.1`.
+
+## Updating an existing database
+
+The TimescaleDB loader loads the library of the version installed in the
+database (`timescaledb-<version>.so`). Besides this release, the image ships
+the library of `UPGRADE_FROM_VERSION` (2.30.1, the release of the
+CloudNativePG `timescaledb-oss` image OpenEverest used before), built against
+the same PostgreSQL minor. A cluster switched to this image keeps running the
+installed version until the extension is updated.
+
+TimescaleDB only accepts `ALTER EXTENSION timescaledb UPDATE` as the first
+statement of a session, so the `Database` resource's declarative update fails
+with `cannot be updated after the old version has already been loaded`
+([cloudnative-pg/cloudnative-pg#11987](https://github.com/cloudnative-pg/cloudnative-pg/issues/11987)).
+Until that is fixed, update it from a new `psql -X` session in every database
+that has the extension:
+
+```sh
+kubectl exec -n <namespace> <primary-pod> -c postgres -- \
+  psql -X -d app -c "ALTER EXTENSION timescaledb UPDATE"
+```
