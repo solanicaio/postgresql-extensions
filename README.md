@@ -14,6 +14,7 @@ major so multiple compatible builds coexist.
 |-----------|-------|------|
 | [Apache AGE](https://age.apache.org/) | `ghcr.io/solanicaio/age` | [age/README.md](age/README.md) |
 | [pg_cron](https://github.com/citusdata/pg_cron) | `ghcr.io/solanicaio/pg-cron` | [pg-cron/README.md](pg-cron/README.md) |
+| [pg_duckdb](https://github.com/duckdb/pg_duckdb) | `ghcr.io/solanicaio/pg-duckdb` | [pg-duckdb/README.md](pg-duckdb/README.md) |
 | [pg_partman](https://github.com/pgpartman/pg_partman) | `ghcr.io/solanicaio/pg-partman` | [pg-partman/README.md](pg-partman/README.md) |
 | [pg_repack](https://github.com/reorg/pg_repack) | `ghcr.io/solanicaio/pg-repack` | [pg-repack/README.md](pg-repack/README.md) |
 | [TimescaleDB Apache-2.0](https://github.com/timescale/timescaledb) | `ghcr.io/solanicaio/timescaledb-oss` | [timescaledb-oss/README.md](timescaledb-oss/README.md) |
