@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: ($values.name)
+spec:
+  # pg_pinecone needs pgvector, which the standard images ship.
+  imageName: (replace_all($values.pg_image, '-minimal-', '-standard-'))
+  instances: 1
+
+  # The check grants the application owner what a native index needs.
+  enableSuperuserAccess: true
+
+  storage:
+    size: 1Gi
+
+  postgresql:
+    parameters: ($values.postgresql_parameters)
+    shared_preload_libraries: ($values.shared_preload_libraries)
+    extensions: ($values.extensions)

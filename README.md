@@ -16,6 +16,7 @@ major so multiple compatible builds coexist.
 | [pg_cron](https://github.com/citusdata/pg_cron) | `ghcr.io/solanicaio/pg-cron` | [pg-cron/README.md](pg-cron/README.md) |
 | [pg_duckdb](https://github.com/duckdb/pg_duckdb) | `ghcr.io/solanicaio/pg-duckdb` | [pg-duckdb/README.md](pg-duckdb/README.md) |
 | [pg_partman](https://github.com/pgpartman/pg_partman) | `ghcr.io/solanicaio/pg-partman` | [pg-partman/README.md](pg-partman/README.md) |
+| [pg_pinecone](https://github.com/pinecone-io/pg_pinecone) | `ghcr.io/solanicaio/pg-pinecone` | [pg-pinecone/README.md](pg-pinecone/README.md) |
 | [pg_repack](https://github.com/reorg/pg_repack) | `ghcr.io/solanicaio/pg-repack` | [pg-repack/README.md](pg-repack/README.md) |
 | [TimescaleDB Apache-2.0](https://github.com/timescale/timescaledb) | `ghcr.io/solanicaio/timescaledb-oss` | [timescaledb-oss/README.md](timescaledb-oss/README.md) |
 | [TimescaleDB Community](https://github.com/timescale/timescaledb) ¹ | `ghcr.io/solanicaio/timescaledb` | [timescaledb/README.md](timescaledb/README.md) |
