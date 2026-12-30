@@ -21,28 +21,28 @@ metadata = {
       "18.6" = {
         pg_major       = "18"
         pg_version     = "18.6"
-        package        = "2.32.1"
-        sql            = "2.32.1"
+        package        = "2.32.3"
+        sql            = "2.32.3"
       }
       "18.7" = {
         pg_major       = "18"
         pg_version     = "18.7"
-        package        = "2.32.1"
-        sql            = "2.32.1"
+        package        = "2.32.3"
+        sql            = "2.32.3"
       }
     }
     bookworm = {
       "18.6" = {
         pg_major       = "18"
         pg_version     = "18.6"
-        package        = "2.32.1"
-        sql            = "2.32.1"
+        package        = "2.32.3"
+        sql            = "2.32.3"
       }
       "18.7" = {
         pg_major       = "18"
         pg_version     = "18.7"
-        package        = "2.32.1"
-        sql            = "2.32.1"
+        package        = "2.32.3"
+        sql            = "2.32.3"
       }
     }
   }

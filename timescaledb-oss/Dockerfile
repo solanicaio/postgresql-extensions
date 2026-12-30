@@ -6,9 +6,9 @@ FROM $BASE AS builder
 
 ARG PG_MAJOR
 ARG EXT_VERSION
-# Release that clusters may already run: the CloudNativePG timescaledb-oss image
-# that OpenEverest shipped before this one. See the README.
-ARG UPGRADE_FROM_VERSION=2.30.1
+# Releases that clusters may already run. See the README. Each one needs an ADD
+# with its checksum below.
+ARG UPGRADE_FROM_VERSIONS="2.30.1 2.32.1"
 
 USER 0
 
@@ -22,7 +22,7 @@ RUN apt-get update && \
       libssl-dev \
       "postgresql-server-dev-${PG_MAJOR}=$(dpkg-query -W -f='${Version}' "postgresql-client-${PG_MAJOR}")"
 
-ADD --checksum=sha256:c49c9615b2b6623f1c3ad2813b850d4c577d6c65c43bb8eee4b255e1e1af4a9f \
+ADD --checksum=sha256:9d76587f2968165ba5971dca5d622bb318dbea98daf765afb18787f82cbea1f5 \
     https://github.com/timescale/timescaledb/archive/refs/tags/${EXT_VERSION}.tar.gz /tmp/timescaledb.tar.gz
 
 RUN mkdir -p /src && \
@@ -34,24 +34,32 @@ RUN mkdir -p /src && \
       -DPG_CONFIG="/usr/lib/postgresql/${PG_MAJOR}/bin/pg_config" && \
     cmake --build /build --parallel 2 && \
     DESTDIR=/out cmake --install /build && \
-    test -f "/out/usr/share/postgresql/${PG_MAJOR}/extension/timescaledb--${UPGRADE_FROM_VERSION}--${EXT_VERSION}.sql"
+    for v in ${UPGRADE_FROM_VERSIONS}; do \
+      test -f "/out/usr/share/postgresql/${PG_MAJOR}/extension/timescaledb--${v}--${EXT_VERSION}.sql" || exit 1; \
+    done
 
 # The loader loads the library of the version installed in the database, so
-# ship UPGRADE_FROM_VERSION's library too, built against the same headers.
+# ship the libraries of UPGRADE_FROM_VERSIONS too, built against the same
+# headers.
 ADD --checksum=sha256:4b7af2be944280cc6be397b76fad3d6588ac93e771fdb19a485b358b21a50326 \
-    https://github.com/timescale/timescaledb/archive/refs/tags/${UPGRADE_FROM_VERSION}.tar.gz /tmp/timescaledb-upgrade-from.tar.gz
+    https://github.com/timescale/timescaledb/archive/refs/tags/2.30.1.tar.gz /tmp/upgrade-from/
+ADD --checksum=sha256:c49c9615b2b6623f1c3ad2813b850d4c577d6c65c43bb8eee4b255e1e1af4a9f \
+    https://github.com/timescale/timescaledb/archive/refs/tags/2.32.1.tar.gz /tmp/upgrade-from/
 
-RUN mkdir -p /src-upgrade-from && \
-    tar -xzf /tmp/timescaledb-upgrade-from.tar.gz --strip-components=1 -C /src-upgrade-from && \
-    cmake -S /src-upgrade-from -B /build-upgrade-from \
-      -DAPACHE_ONLY=ON \
-      -DREGRESS_CHECKS=OFF \
-      -DSEND_TELEMETRY_DEFAULT=OFF \
-      -DPG_CONFIG="/usr/lib/postgresql/${PG_MAJOR}/bin/pg_config" && \
-    cmake --build /build-upgrade-from --parallel 2 && \
-    DESTDIR=/out-upgrade-from cmake --install /build-upgrade-from && \
-    cp "/out-upgrade-from/usr/lib/postgresql/${PG_MAJOR}/lib/timescaledb-${UPGRADE_FROM_VERSION}.so" \
-      "/out/usr/lib/postgresql/${PG_MAJOR}/lib/"
+RUN set -e; \
+    for v in ${UPGRADE_FROM_VERSIONS}; do \
+      mkdir -p "/src-${v}"; \
+      tar -xzf "/tmp/upgrade-from/${v}.tar.gz" --strip-components=1 -C "/src-${v}"; \
+      cmake -S "/src-${v}" -B "/build-${v}" \
+        -DAPACHE_ONLY=ON \
+        -DREGRESS_CHECKS=OFF \
+        -DSEND_TELEMETRY_DEFAULT=OFF \
+        -DPG_CONFIG="/usr/lib/postgresql/${PG_MAJOR}/bin/pg_config"; \
+      cmake --build "/build-${v}" --parallel 2; \
+      DESTDIR="/out-${v}" cmake --install "/build-${v}"; \
+      cp "/out-${v}/usr/lib/postgresql/${PG_MAJOR}/lib/timescaledb-${v}.so" \
+        "/out/usr/lib/postgresql/${PG_MAJOR}/lib/"; \
+    done
 
 FROM scratch
 ARG PG_MAJOR
