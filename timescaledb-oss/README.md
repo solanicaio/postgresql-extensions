@@ -1,14 +1,14 @@
 # `TimescaleDB` (Apache-2.0 Edition)
 
-This image contains TimescaleDB 2.32.1 built with `APACHE_ONLY=ON`. It contains
+This image contains TimescaleDB 2.32.3 built with `APACHE_ONLY=ON`. It contains
 the Apache-2.0 implementation and excludes Timescale License components.
 
 The image is built separately against PostgreSQL 18.6 and 18.7:
 
 | PostgreSQL | Trixie | Bookworm |
 |---|---|---|
-| 18.6 | `ghcr.io/solanicaio/timescaledb-oss:2.32.1-18.6-trixie` | `ghcr.io/solanicaio/timescaledb-oss:2.32.1-18.6-bookworm` |
-| 18.7 | `ghcr.io/solanicaio/timescaledb-oss:2.32.1-18.7-trixie` | `ghcr.io/solanicaio/timescaledb-oss:2.32.1-18.7-bookworm` |
+| 18.6 | `ghcr.io/solanicaio/timescaledb-oss:2.32.3-18.6-trixie` | `ghcr.io/solanicaio/timescaledb-oss:2.32.3-18.6-bookworm` |
+| 18.7 | `ghcr.io/solanicaio/timescaledb-oss:2.32.3-18.7-trixie` | `ghcr.io/solanicaio/timescaledb-oss:2.32.3-18.7-bookworm` |
 
 Building against each exact PostgreSQL minor is intentional. PostgreSQL 18.7
 introduced an extension ABI/background-worker compatibility change, so the
@@ -28,19 +28,19 @@ spec:
     extensions:
       - name: timescaledb-oss
         image:
-          reference: ghcr.io/solanicaio/timescaledb-oss:2.32.1-18.7-trixie
+          reference: ghcr.io/solanicaio/timescaledb-oss:2.32.3-18.7-trixie
 ```
 
-Create the extension in a `Database` resource with SQL version `2.32.1`.
+Create the extension in a `Database` resource with SQL version `2.32.3`.
 
 ## Updating an existing database
 
 The TimescaleDB loader loads the library of the version installed in the
 database (`timescaledb-<version>.so`). Besides this release, the image ships
-the library of `UPGRADE_FROM_VERSION` (2.30.1, the release of the
-CloudNativePG `timescaledb-oss` image OpenEverest used before), built against
-the same PostgreSQL minor. A cluster switched to this image keeps running the
-installed version until the extension is updated.
+the libraries of `UPGRADE_FROM_VERSIONS`, built against the same PostgreSQL
+minor: 2.30.1 (the CloudNativePG `timescaledb-oss` image OpenEverest used
+before) and 2.32.1 (the previous release of this image). A cluster switched to
+this image keeps running the installed version until the extension is updated.
 
 TimescaleDB only accepts `ALTER EXTENSION timescaledb UPDATE` as the first
 statement of a session, so the `Database` resource's declarative update fails

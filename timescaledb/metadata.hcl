@@ -33,8 +33,8 @@ metadata = {
       "18.7" = {
         pg_major     = "18"
         pg_version   = "18.7"
-        package      = "2.32.1~debian13-1807"
-        sql          = "2.32.1"
+        package      = "2.32.3~debian13-1807"
+        sql          = "2.32.3"
         // ABI guard: the package must be built against this entry's PostgreSQL minor
         min_pg_build_minor = 7
       }
@@ -53,8 +53,8 @@ metadata = {
       "18.7" = {
         pg_major     = "18"
         pg_version   = "18.7"
-        package      = "2.32.1~debian12-1807"
-        sql          = "2.32.1"
+        package      = "2.32.3~debian12-1807"
+        sql          = "2.32.3"
         // ABI guard: the package must be built against this entry's PostgreSQL minor
         min_pg_build_minor = 7
       }

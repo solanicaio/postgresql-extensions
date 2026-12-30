@@ -60,7 +60,7 @@ spec:
     extensions:
     - name: timescaledb
       image:
-        reference: ghcr.io/solanicaio/timescaledb:2.32.1-18.7-trixie
+        reference: ghcr.io/solanicaio/timescaledb:2.32.3-18.7-trixie
 ```
 
 ### 2. Enable the extension in a database
@@ -80,7 +80,7 @@ spec:
     name: cluster-timescaledb
   extensions:
   - name: timescaledb
-    version: '2.32.1'
+    version: '2.32.3'
 ```
 
 ### 3. Verify installation
@@ -95,8 +95,9 @@ SHOW timescaledb.license;  -- timescale
 
 The PostgreSQL 18.6 image is
 `ghcr.io/solanicaio/timescaledb:2.32.1-18.6-trixie`. PostgreSQL 18.7 uses the
-separate `2.32.1-18.7-trixie` build; the images must not be used across the
-18.6/18.7 boundary.
+separate `2.32.3-18.7-trixie` build; the images must not be used across the
+18.6/18.7 boundary. Timescale stopped publishing packages built against 18.6
+after 2.32.1, so the 18.6 image stays on that release.
 
 ## PostgreSQL ABI floor
 
